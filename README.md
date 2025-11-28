@@ -1,0 +1,169 @@
+# Template project for building Java agents with ADK
+
+This GitHub repository is a project template to get started creating your first 
+agent with [ADK](https://google.github.io/adk-docs/) for Java, the open source
+Agent Development Kit, and building with [Maven](https://maven.apache.org).
+
+![](https://google.github.io/adk-docs/assets/agent-development-kit.png)
+
+# Instructions
+
+The following screenshot of the GitHub interface shows how you can use this template project to get started:
+
+![](use-template.png)
+
+> [!TIP]
+> * Check out the GitHub [documentation](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)
+> about forking and cloning template projects.
+> * Read the [getting started guide](https://google.github.io/adk-docs/get-started/java/).
+> * Be sure to read the [ADK documentation](https://google.github.io/adk-docs/get-started/quickstart/#set-up-the-model) 
+> to better understand how to configure the model and API key.
+
+# Setup
+
+To use Gemini (or other supported models), you must set up the right environment variables for the model to be properly configured.
+
+## Option 1: Using a .env file (Recommended)
+
+Create a `.env` file in the root of your project with the following content:
+
+```shell
+GOOGLE_API_KEY=your_actual_api_key_here
+GOOGLE_GENAI_USE_VERTEXAI=FALSE
+```
+
+> [!TIP]
+> You can get an API key in [Google AI Studio](https://aistudio.google.com/apikey).
+
+> [!IMPORTANT]
+> - Never commit your `.env` file to version control! It's already in `.gitignore`.
+> - Be sure to replace `your_actual_api_key_here` with your actual API key.
+> - See [ENV_SETUP.md](ai_docs/ENV_SETUP.md) for detailed setup instructions and troubleshooting.
+
+## Option 2: Using export commands
+
+Alternatively, set up the following environment variables in your shell:
+
+```shell
+export GOOGLE_API_KEY="your_actual_api_key_here"
+export GOOGLE_GENAI_USE_VERTEXAI=FALSE
+```
+
+# Running the agent
+
+The `HelloWeatherAgent` class is a simple agent configured with one tool to request a canned weather forecast from any city.
+
+There are two options to run your agent:
+* from the command-line (default)
+* using the ADK Dev UI
+
+## Running the agent from the command-line
+
+By default, the `main()` method of this agent is configured to run in your terminal.
+
+Run the following script to launch the agent:
+
+```shell
+./src/main/resources/scripts/run-hello-weather-agent.sh
+```
+
+Or run it directly with Maven:
+
+```shell
+set -a; source .env; set +a
+mvn compile exec:java -Dexec.mainClass="com.example.agent.HelloWeatherAgent"
+```
+
+Type `quit` to exit the agent conversation.
+
+## Running the agent from the Dev UI
+
+The Dev UI offers a useful chat interface to interact with your agent. To use it, you must first edit `src/main/java/com/example/agent/HelloWeatherAgent.java`:
+1.  Comment out the command-line run loop.
+2.  Uncomment the `AdkWebServer.start(ROOT_AGENT);` line.
+
+Then, run the provided script to launch the server:
+
+```shell
+./src/main/resources/scripts/run-hello-weather-agent.sh
+```
+
+Or run it directly with Maven:
+
+```shell
+set -a; source .env; set +a
+mvn compile exec:java -Dexec.mainClass=com.example.agent.HelloWeatherAgent
+```
+
+Open a browser at `http://localhost:8080/`.
+
+In your browser, you can select the agent in the top left-hand corner and chat with it in the main chat space.
+In the left panel, you can explore the various events, including function calls, LLM requests, and responses,
+to understand what happens when a user converses with the agent.
+
+# Running the ScienceTeacher agent
+
+First, make sure your `.env` file exists with your API key. If not, copy `.env.example` to `.env` and add your key.
+
+Start the Dev UI-backed science teacher by running:
+
+```shell
+./src/main/resources/scripts/run-science-teacher.sh
+```
+
+Or, if you prefer to run it directly with Maven (make sure your `.env` file exists first):
+
+```shell
+set -a; source .env; set +a
+mvn compile exec:java -Dexec.mainClass="com.example.agent.ScienceTeacher"
+```
+
+Then open `http://localhost:8080` and ask your science questions.
+
+> [!NOTE]
+> The script automatically loads environment variables from your `.env` file.
+> If you haven't created a `.env` file yet, copy `.env.example` to `.env` and add your API key.
+
+Here's a screenshot of the Dev UI in action for your `HelloWeatherAgent` agent:
+
+![](adk-dev-ui.png)
+
+
+<details>
+<summary>Expand to see the output</summary>
+
+```
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.example.agent:adk-agents >--------------------
+[INFO] Building adk-agents 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ adk-agents ---
+[INFO] skip non existing resourceDirectory /Users/glaforge/Projects/adk-java-maven-template/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ adk-agents ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- exec:3.6.1:java (default-cli) @ adk-agents ---
+
+You > What's the weather in Paris?
+
+Agent > The weather in Paris is sunny with a clear blue sky, and the temperature will be up to 24°C.
+
+You > quit
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  51.659 s
+[INFO] Finished at: 2025-10-12T13:07:47+02:00
+[INFO] ------------------------------------------------------------------------
+```
+
+</details>
+
+---
+
+> [!NOTE]  
+> This template project is not an official Google project

@@ -1,3 +1,6 @@
+com/example/agent/LatestNews.class
 com/example/agent/ScienceTeacher.class
+com/example/agent/StockTicker.class
 com/example/agent/util/EnvLoader.class
 com/example/agent/HelloWeatherAgent.class
+com/example/agent/SearchAgentAsTool.class

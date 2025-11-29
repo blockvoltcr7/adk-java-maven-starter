@@ -124,6 +124,68 @@ Then open `http://localhost:8080` and ask your science questions.
 > The script automatically loads environment variables from your `.env` file.
 > If you haven't created a `.env` file yet, copy `.env.example` to `.env` and add your API key.
 
+# Running the StockTicker agent
+
+The StockTicker agent demonstrates how to create custom function tools that lookup stock prices from a mock database.
+
+```shell
+./src/main/resources/scripts/run-stock-ticker.sh
+```
+
+Or run directly with Maven:
+
+```shell
+set -a; source .env; set +a
+mvn compile exec:java -Dexec.mainClass="com.example.agent.StockTicker"
+```
+
+# Running the Google Search agents
+
+This template includes two agents that demonstrate Google Search integration:
+
+## LatestNews Agent (Simple Pattern)
+
+A straightforward news search agent that uses `GoogleSearchTool` directly for up-to-date information.
+
+```shell
+./src/main/resources/scripts/run-latest-news.sh
+```
+
+Or run directly with Maven:
+
+```shell
+set -a; source .env; set +a
+mvn compile exec:java -Dexec.mainClass="com.example.agent.LatestNews"
+```
+
+**Example queries:**
+- "What are the latest AI developments?"
+- "Tell me about recent tech news"
+- "What happened today in sports?"
+
+## SearchAgentAsTool Agent (Advanced Pattern)
+
+An advanced hierarchical agent system where a specialized search sub-agent is wrapped as a tool for a main research agent.
+
+```shell
+./src/main/resources/scripts/run-search-agent-as-tool.sh
+```
+
+Or run directly with Maven:
+
+```shell
+set -a; source .env; set +a
+mvn compile exec:java -Dexec.mainClass="com.example.agent.SearchAgentAsTool"
+```
+
+**Example queries:**
+- "What is the capital of France?" (uses internal knowledge)
+- "What are today's stock market trends?" (delegates to search)
+- "Explain quantum computing and recent breakthroughs" (combines both)
+
+> [!TIP]
+> See [GOOGLE_SEARCH_IMPLEMENTATION.md](ai_docs/GOOGLE_SEARCH_IMPLEMENTATION.md) for detailed documentation on both Google Search patterns.
+
 Here's a screenshot of the Dev UI in action for your `HelloWeatherAgent` agent:
 
 ![](adk-dev-ui.png)

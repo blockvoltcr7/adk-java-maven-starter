@@ -186,6 +186,32 @@ mvn compile exec:java -Dexec.mainClass="com.example.agent.SearchAgentAsTool"
 > [!TIP]
 > See [GOOGLE_SEARCH_IMPLEMENTATION.md](ai_docs/GOOGLE_SEARCH_IMPLEMENTATION.md) for detailed documentation on both Google Search patterns.
 
+# Running the SupportAgent (Sub-Agent Delegation Pattern)
+
+The SupportAgent demonstrates **sub-agent delegation**, where a supervisor agent intelligently routes customer questions to specialized sub-agents:
+- **Order Agent** - Handles order status inquiries
+- **After-Sale Agent** - Handles product troubleshooting
+
+```shell
+./src/main/resources/scripts/run-support-agent.sh
+```
+
+Or run directly with Maven:
+
+```shell
+set -a; source .env; set +a
+mvn compile exec:java -Dexec.mainClass="com.example.agent.SupportAgent"
+```
+
+**Example queries:**
+- "Where is my order?" (routes to order-agent)
+- "What's the status of my delivery?" (routes to order-agent)
+- "My product won't turn on" (routes to after-sale-agent)
+- "How do I use this product?" (routes to after-sale-agent)
+
+> [!TIP]
+> See [SUB_AGENT_DELEGATION.md](ai_docs/SUB_AGENT_DELEGATION.md) for detailed documentation on the sub-agent delegation pattern, or check out [SUPPORT_AGENT_QUICKSTART.md](ai_docs/SUPPORT_AGENT_QUICKSTART.md) for a quick start guide.
+
 Here's a screenshot of the Dev UI in action for your `HelloWeatherAgent` agent:
 
 ![](adk-dev-ui.png)

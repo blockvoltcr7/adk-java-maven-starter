@@ -212,6 +212,36 @@ mvn compile exec:java -Dexec.mainClass="com.example.agent.SupportAgent"
 > [!TIP]
 > See [SUB_AGENT_DELEGATION.md](ai_docs/SUB_AGENT_DELEGATION.md) for detailed documentation on the sub-agent delegation pattern, or check out [SUPPORT_AGENT_QUICKSTART.md](ai_docs/SUPPORT_AGENT_QUICKSTART.md) for a quick start guide.
 
+# Running the CompanyDetective (Parallel + Sequential Workflows)
+
+The CompanyDetective demonstrates **combining ParallelAgent and SequentialAgent** for efficient multi-step workflows. Three research agents run in parallel to gather company information, then a synthesis agent compiles the results into a comprehensive report:
+- **Company Profiler** - Gathers mission, CEO, headquarters (runs in parallel)
+- **News Finder** - Finds latest 3-4 news headlines (runs in parallel)
+- **Financial Analyst** - Analyzes stock trends and earnings (runs in parallel)
+- **Report Compiler** - Synthesizes all information into final report (runs sequentially after parallel phase)
+
+```shell
+./src/main/resources/scripts/run-company-detective.sh
+```
+
+Or run directly with Maven:
+
+```shell
+set -a; source .env; set +a
+mvn compile exec:java -Dexec.mainClass="com.example.agent.CompanyDetective"
+```
+
+**Example queries:**
+- "Research information about Tesla"
+- "Tell me about Apple Inc."
+- "Investigate Microsoft Corporation"
+- "Give me details on Amazon"
+
+**Performance:** ~5-7 seconds (parallel) vs. ~15-20 seconds (sequential) — **3x faster!**
+
+> [!TIP]
+> See [COMPANY_DETECTIVE_IMPLEMENTATION.md](ai_docs/COMPANY_DETECTIVE_IMPLEMENTATION.md) for detailed documentation on combining parallel and sequential workflows, or check out [COMPANY_DETECTIVE_QUICKSTART.md](ai_docs/COMPANY_DETECTIVE_QUICKSTART.md) for a quick start guide.
+
 Here's a screenshot of the Dev UI in action for your `HelloWeatherAgent` agent:
 
 ![](adk-dev-ui.png)

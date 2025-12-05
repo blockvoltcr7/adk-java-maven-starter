@@ -242,6 +242,67 @@ mvn compile exec:java -Dexec.mainClass="com.example.agent.CompanyDetective"
 > [!TIP]
 > See [COMPANY_DETECTIVE_IMPLEMENTATION.md](ai_docs/COMPANY_DETECTIVE_IMPLEMENTATION.md) for detailed documentation on combining parallel and sequential workflows, or check out [COMPANY_DETECTIVE_QUICKSTART.md](ai_docs/COMPANY_DETECTIVE_QUICKSTART.md) for a quick start guide.
 
+# Running the PoetAndTranslator (Sequential Workflow)
+
+The PoetAndTranslator demonstrates the **SequentialAgent pattern** for multi-step pipelines. A poet agent creates a poem in English, then a translator agent converts it to French while preserving rhyme:
+- **Poet Agent** - Writes short poems in English
+- **Translator Agent** - Translates to French while maintaining rhyme
+
+```shell
+./src/main/resources/scripts/run-poet-and-translator.sh
+```
+
+Or run directly with Maven:
+
+```shell
+set -a; source .env; set +a
+mvn compile exec:java -Dexec.mainClass="com.example.agent.PoetAndTranslator"
+```
+
+**Example queries:**
+- "Write a poem about the ocean"
+- "Create a poem about spring flowers"
+- "Write a short poem about coding"
+
+> [!TIP]
+> See [POET_TRANSLATOR_QUICKSTART.md](ai_docs/POET_TRANSLATOR_QUICKSTART.md) for detailed documentation on the sequential workflow pattern.
+
+# Running the CodeRefiner (Loop Workflow - Iterative Refinement)
+
+The CodeRefiner demonstrates the **LoopAgent pattern** for iterative code refinement through a "generate → review → refine" cycle. The agent automatically improves code quality until it meets high standards:
+- **Code Generator** - Writes and refines Python code based on user requests and feedback
+- **Code Reviewer** - Reviews code for correctness, style, and bugs, then either:
+  - Calls `exit_loop` tool if code is perfect ✓
+  - Provides feedback for next iteration ⏭️
+- **Loop continues** until code approved or `maxIterations(3)` reached
+- **Final Presenter** - Displays the polished, reviewed code
+
+```shell
+./src/main/resources/scripts/run-code-refiner.sh
+```
+
+Or run directly with Maven:
+
+```shell
+set -a; source .env; set +a
+mvn compile exec:java -Dexec.mainClass="com.example.agent.CodeRefiner"
+```
+
+**Example queries:**
+- "Write a Python function to calculate factorial"
+- "Create a function to check if a string is a palindrome"
+- "Implement binary search on a sorted list"
+- "Write a function to validate email addresses"
+
+**Key Features:**
+- **Iterative improvement**: Code gets better with each review cycle
+- **Self-correction**: Automatically identifies and fixes bugs
+- **Safety net**: `maxIterations(3)` prevents infinite loops
+- **Quality assurance**: Final code includes error handling, type hints, and docstrings
+
+> [!TIP]
+> See [CODE_REFINER_QUICKSTART.md](ai_docs/CODE_REFINER_QUICKSTART.md) for detailed documentation on the LoopAgent pattern, test scenarios in [CODE_REFINER_TEST_SCENARIOS.md](ai_docs/CODE_REFINER_TEST_SCENARIOS.md), or visual diagrams in [CODE_REFINER_VISUAL_GUIDE.md](ai_docs/CODE_REFINER_VISUAL_GUIDE.md).
+
 Here's a screenshot of the Dev UI in action for your `HelloWeatherAgent` agent:
 
 ![](adk-dev-ui.png)

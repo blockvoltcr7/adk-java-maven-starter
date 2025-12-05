@@ -5,5 +5,6 @@ com/example/agent/util/EnvLoader.class
 com/example/agent/HelloWeatherAgent.class
 com/example/agent/LatestNews.class
 com/example/agent/CompanyDetective.class
+com/example/agent/CodeRefiner.class
 com/example/agent/SupportAgent.class
 com/example/agent/SearchAgentAsTool.class
